@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Notificaciones Pro
 
 Sistema profesional de notificaciones desarrollado en Go con arquitectura limpia.
@@ -228,3 +229,7 @@ Proyecto educativo - Uso libre para aprendizaje y desarrollo.
 ## 👨‍💻 Contacto
 
 Para soporte o preguntas, consulta la documentación o revisa los logs de la aplicación.
+=======
+# notificaciones_pro
+Envío de notificaciones
+>>>>>>> dc594b9a56bf131485ce7d3b929eadd23371c0b2
