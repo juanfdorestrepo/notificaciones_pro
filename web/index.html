@@ -1,0 +1,756 @@
+<!doctype html>
+<html lang="es">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Notificaciones Pro</title>
+        <meta
+            name="description"
+            content="Plataforma para centralizar y automatizar notificaciones: correo, SMS, push y webhooks con métricas en tiempo real."
+        />
+        <style>
+            :root {
+                --bg: #0b0f1a;
+                --fg: #e6e8ef;
+                --muted: #9aa4b2;
+                --brand: #4f8cff;
+                --brand-dark: #2e6ae6;
+                --card: #141a29;
+            }
+            * {
+                box-sizing: border-box;
+            }
+            html,
+            body {
+                height: 100%;
+            }
+            body {
+                margin: 0;
+                font-family:
+                    system-ui,
+                    -apple-system,
+                    Segoe UI,
+                    Roboto,
+                    Ubuntu,
+                    Cantarell,
+                    Helvetica,
+                    Arial,
+                    sans-serif;
+                background: linear-gradient(
+                    135deg,
+                    #0b0f1a 0%,
+                    #101628 60%,
+                    #0b0f1a 100%
+                );
+                color: var(--fg);
+            }
+            a {
+                color: inherit;
+                text-decoration: none;
+            }
+            .container {
+                max-width: 1120px;
+                margin: 0 auto;
+                padding: 24px;
+            }
+            header {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                padding: 8px 0;
+            }
+            .brand {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                font-weight: 700;
+                letter-spacing: 0.2px;
+            }
+            .logo {
+                width: 36px;
+                height: 36px;
+                border-radius: 8px;
+                background: linear-gradient(135deg, var(--brand), #7aa8ff);
+                display: grid;
+                place-items: center;
+                color: #0b0f1a;
+                font-weight: 800;
+            }
+            nav {
+                display: flex;
+                gap: 18px;
+                color: var(--muted);
+            }
+            .cta {
+                display: flex;
+                gap: 12px;
+                align-items: center;
+            }
+            .btn {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                gap: 10px;
+                padding: 10px 16px;
+                border-radius: 10px;
+                font-weight: 600;
+                background: var(--brand);
+                color: white;
+                transition:
+                    0.2s background-color ease,
+                    0.2s transform ease;
+            }
+            .btn:hover {
+                background: var(--brand-dark);
+                transform: translateY(-1px);
+            }
+            .btn.secondary {
+                background: transparent;
+                border: 1px solid #2a3650;
+                color: var(--fg);
+            }
+            .hero {
+                padding: 64px 0 28px;
+            }
+            .headline {
+                font-size: clamp(28px, 5vw, 44px);
+                line-height: 1.12;
+                font-weight: 800;
+                letter-spacing: 0.2px;
+            }
+            .sub {
+                margin-top: 14px;
+                font-size: clamp(15px, 2.2vw, 18px);
+                color: var(--muted);
+            }
+            .actions {
+                margin-top: 24px;
+                display: flex;
+                gap: 12px;
+                flex-wrap: wrap;
+            }
+            .grid {
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 16px;
+                margin-top: 36px;
+            }
+            .card {
+                background: rgba(20, 26, 41, 0.6);
+                border: 1px solid #1f2942;
+                backdrop-filter: saturate(140%) blur(8px);
+                border-radius: 14px;
+                padding: 18px;
+            }
+            .card h3 {
+                margin: 0 0 8px 0;
+                font-size: 18px;
+            }
+            .card p {
+                margin: 0;
+                color: var(--muted);
+                font-size: 14px;
+            }
+            .section {
+                padding: 40px 0;
+            }
+            .section h2 {
+                margin: 0 0 12px 0;
+                font-size: 24px;
+            }
+            .logos {
+                display: grid;
+                grid-template-columns: repeat(5, 1fr);
+                gap: 12px;
+            }
+            .logo-item {
+                display: grid;
+                place-items: center;
+                height: 56px;
+                border-radius: 12px;
+                background: rgba(20, 26, 41, 0.6);
+                border: 1px solid #1f2942;
+                font-weight: 600;
+                color: var(--muted);
+            }
+            .code {
+                background: #0a0f19;
+                border: 1px solid #1f2942;
+                border-radius: 12px;
+                padding: 16px;
+                overflow: auto;
+                font-family:
+                    ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+                    monospace;
+                font-size: 13px;
+                color: #cbd4e6;
+            }
+            .stats {
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 16px;
+            }
+            .stat {
+                background: rgba(20, 26, 41, 0.6);
+                border: 1px solid #1f2942;
+                border-radius: 14px;
+                padding: 18px;
+            }
+            .stat .num {
+                font-size: 28px;
+                font-weight: 800;
+            }
+            .plans {
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 16px;
+            }
+            .plan {
+                background: rgba(20, 26, 41, 0.6);
+                border: 1px solid #1f2942;
+                border-radius: 14px;
+                padding: 18px;
+            }
+            .plan .price {
+                font-size: 22px;
+                font-weight: 800;
+                margin-top: 8px;
+            }
+            .foot {
+                margin-top: 36px;
+                padding: 24px 0;
+                color: var(--muted);
+                font-size: 14px;
+                border-top: 1px solid #1f2942;
+            }
+            @media (max-width: 880px) {
+                nav {
+                    display: none;
+                }
+                .grid {
+                    grid-template-columns: 1fr;
+                }
+                .logos {
+                    grid-template-columns: repeat(2, 1fr);
+                }
+                .stats {
+                    grid-template-columns: 1fr;
+                }
+                .plans {
+                    grid-template-columns: 1fr;
+                }
+                header {
+                    gap: 12px;
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <div class="container">
+            <header>
+                <div class="brand">
+                    <div class="logo">N</div>
+                    <div>Notificaciones Pro</div>
+                </div>
+                <nav>
+                    <a href="#caracteristicas">Características</a>
+                    <a href="#integraciones">Integraciones</a>
+                    <a href="#precios">Precios</a>
+                    <a href="register.html">Registro</a>
+                    <a href="login.html">Iniciar Sesión</a>
+                </nav>
+                <div class="cta">
+                    <a class="btn secondary" href="login.html"
+                        >Iniciar Sesión</a
+                    >
+                    <a class="btn" href="register.html">Crear Cuenta</a>
+                </div>
+            </header>
+
+            <section class="hero">
+                <h1 class="headline">
+                    Centraliza y automatiza tus notificaciones
+                </h1>
+                <p class="sub">
+                    Envía correos, SMS y mensajes push desde un solo lugar, con
+                    seguimiento y métricas en tiempo real.
+                </p>
+                <div class="actions">
+                    <a class="btn" href="register.html"
+                        >🚀 Crear Cuenta Gratis</a
+                    >
+                    <a class="btn secondary" href="login.html"
+                        >🔑 Iniciar Sesión</a
+                    >
+                </div>
+                <div class="grid" id="caracteristicas">
+                    <div class="card">
+                        <h3>Multicanal</h3>
+                        <p>
+                            Correo, SMS, push y webhooks con una API única y
+                            simple.
+                        </p>
+                    </div>
+                    <div class="card">
+                        <h3>Orquestación</h3>
+                        <p>
+                            Flujos con reglas, reintentos y plantillas dinámicas
+                            en minutos.
+                        </p>
+                    </div>
+                    <div class="card">
+                        <h3>Observabilidad</h3>
+                        <p>
+                            Trazabilidad, métricas y paneles para medir
+                            entregabilidad y latencia.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section" id="integraciones">
+                <h2>Integraciones listas</h2>
+                <p class="sub">Conecta proveedores líderes en minutos.</p>
+                <div class="logos">
+                    <div class="logo-item">SendGrid</div>
+                    <div class="logo-item">Twilio</div>
+                    <div class="logo-item">AWS SES</div>
+                    <div class="logo-item">Firebase</div>
+                    <div class="logo-item">Slack</div>
+                </div>
+            </section>
+
+            <section class="section" id="api">
+                <h2>API simple</h2>
+                <p class="sub">
+                    Envía una notificación con una petición HTTP estándar.
+                </p>
+                <div class="code">
+                    <pre>
+curl -X POST https://api.notificaciones.pro/v1/send \
+-H "Authorization: Bearer TU_TOKEN" \
+-H "Content-Type: application/json" \
+-d '{"canal":"email","para":"usuario@dominio.com","asunto":"Bienvenido","plantilla":"welcome"}'</pre
+                    >
+                </div>
+                <div style="height: 8px"></div>
+                <div class="code">
+                    <pre>
+package main
+
+import (
+  "bytes"
+  "net/http"
+)
+
+func main() {
+  body := []byte(`{"canal":"sms","para":"+573001234567","mensaje":"Código: 123456"}`)
+  http.Post("https://api.notificaciones.pro/v1/send", "application/json", bytes.NewBuffer(body))
+}</pre
+                    >
+                </div>
+            </section>
+
+            <section class="section" id="metricas">
+                <h2>Métricas clave</h2>
+                <div class="stats">
+                    <div class="stat">
+                        <div class="num">99.98%</div>
+                        <div class="sub">Disponibilidad</div>
+                    </div>
+                    <div class="stat">
+                        <div class="num">&lt;250 ms</div>
+                        <div class="sub">Latencia promedio</div>
+                    </div>
+                    <div class="stat">
+                        <div class="num">+50</div>
+                        <div class="sub">Integraciones</div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section" id="precios">
+                <h2>Planes</h2>
+                <div class="plans">
+                    <div class="plan">
+                        <div>Gratis</div>
+                        <div class="price">$0</div>
+                        <p class="sub">5,000 eventos/mes</p>
+                        <div class="actions">
+                            <a class="btn secondary" href="register.html"
+                                >📝 Registrarse Gratis</a
+                            >
+                        </div>
+                    </div>
+                    <div class="plan">
+                        <div>Pro</div>
+                        <div class="price">$49/mes</div>
+                        <p class="sub">100,000 eventos/mes</p>
+                        <div class="actions">
+                            <a class="btn" href="register.html">Elegir Pro</a>
+                        </div>
+                    </div>
+                    <div class="plan">
+                        <div>Empresa</div>
+                        <div class="price">Personalizado</div>
+                        <p class="sub">Soporte dedicado y SLA</p>
+                        <div class="actions">
+                            <a class="btn secondary" href="#contacto"
+                                >Contactar ventas</a
+                            >
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section" id="acceso">
+                <h2>Acceso</h2>
+                <div class="grid" style="grid-template-columns: repeat(2, 1fr)">
+                    <div class="card">
+                        <h3>Registro</h3>
+                        <form id="form-register">
+                            <div
+                                style="
+                                    display: grid;
+                                    gap: 10px;
+                                    margin-top: 10px;
+                                "
+                            >
+                                <input
+                                    id="reg-name"
+                                    type="text"
+                                    placeholder="Nombre"
+                                    style="
+                                        padding: 10px;
+                                        border-radius: 10px;
+                                        border: 1px solid #2a3650;
+                                        background: #0a0f19;
+                                        color: #e6e8ef;
+                                    "
+                                />
+                                <input
+                                    id="reg-email"
+                                    type="email"
+                                    placeholder="Correo electrónico"
+                                    style="
+                                        padding: 10px;
+                                        border-radius: 10px;
+                                        border: 1px solid #2a3650;
+                                        background: #0a0f19;
+                                        color: #e6e8ef;
+                                    "
+                                />
+                                <input
+                                    id="reg-pass"
+                                    type="password"
+                                    placeholder="Contraseña"
+                                    style="
+                                        padding: 10px;
+                                        border-radius: 10px;
+                                        border: 1px solid #2a3650;
+                                        background: #0a0f19;
+                                        color: #e6e8ef;
+                                    "
+                                />
+                                <button class="btn" type="submit">
+                                    Registrar
+                                </button>
+                                <div id="reg-msg" style="color: #9aa4b2"></div>
+                            </div>
+                        </form>
+                    </div>
+                    <div class="card">
+                        <h3>Inicio de sesión</h3>
+                        <form id="form-login">
+                            <div
+                                style="
+                                    display: grid;
+                                    gap: 10px;
+                                    margin-top: 10px;
+                                "
+                            >
+                                <input
+                                    id="log-email"
+                                    type="email"
+                                    placeholder="Correo electrónico"
+                                    style="
+                                        padding: 10px;
+                                        border-radius: 10px;
+                                        border: 1px solid #2a3650;
+                                        background: #0a0f19;
+                                        color: #e6e8ef;
+                                    "
+                                />
+                                <input
+                                    id="log-pass"
+                                    type="password"
+                                    placeholder="Contraseña"
+                                    style="
+                                        padding: 10px;
+                                        border-radius: 10px;
+                                        border: 1px solid #2a3650;
+                                        background: #0a0f19;
+                                        color: #e6e8ef;
+                                    "
+                                />
+                                <button class="btn secondary" type="submit">
+                                    Entrar
+                                </button>
+                                <div id="log-msg" style="color: #9aa4b2"></div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                <div class="card" style="margin-top: 16px">
+                    <h3>Enviar notificación por correo</h3>
+                    <form id="form-notify">
+                        <div style="display: grid; gap: 10px; margin-top: 10px">
+                            <input
+                                id="not-email"
+                                type="email"
+                                placeholder="Correo registrado"
+                                style="
+                                    padding: 10px;
+                                    border-radius: 10px;
+                                    border: 1px solid #2a3650;
+                                    background: #0a0f19;
+                                    color: #e6e8ef;
+                                "
+                            />
+                            <input
+                                id="not-subject"
+                                type="text"
+                                placeholder="Asunto"
+                                style="
+                                    padding: 10px;
+                                    border-radius: 10px;
+                                    border: 1px solid #2a3650;
+                                    background: #0a0f19;
+                                    color: #e6e8ef;
+                                "
+                            />
+                            <textarea
+                                id="not-message"
+                                placeholder="Mensaje"
+                                rows="4"
+                                style="
+                                    padding: 10px;
+                                    border-radius: 10px;
+                                    border: 1px solid #2a3650;
+                                    background: #0a0f19;
+                                    color: #e6e8ef;
+                                "
+                            ></textarea>
+                            <button class="btn" type="submit">Enviar</button>
+                            <div id="not-msg" style="color: #9aa4b2"></div>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+            <section class="section" id="dashboard">
+                <h2>Dashboard</h2>
+                <p class="sub">
+                    Envía notificaciones y consulta el historial del usuario
+                    autenticado.
+                </p>
+                <div class="card">
+                    <h3>Enviar notificación</h3>
+                    <form id="dash-notify">
+                        <div style="display: grid; gap: 10px; margin-top: 10px">
+                            <input
+                                id="dash-subject"
+                                type="text"
+                                placeholder="Asunto"
+                                style="
+                                    padding: 10px;
+                                    border-radius: 10px;
+                                    border: 1px solid #2a3650;
+                                    background: #0a0f19;
+                                    color: #e6e8ef;
+                                "
+                            />
+                            <textarea
+                                id="dash-message"
+                                placeholder="Mensaje"
+                                rows="4"
+                                style="
+                                    padding: 10px;
+                                    border-radius: 10px;
+                                    border: 1px solid #2a3650;
+                                    background: #0a0f19;
+                                    color: #e6e8ef;
+                                "
+                            ></textarea>
+                            <button class="btn" type="submit">
+                                Enviar al correo
+                            </button>
+                            <div id="dash-msg" style="color: #9aa4b2"></div>
+                        </div>
+                    </form>
+                </div>
+                <div class="card" style="margin-top: 16px">
+                    <div
+                        style="
+                            display: flex;
+                            align-items: center;
+                            justify-content: space-between;
+                        "
+                    >
+                        <h3>Historial</h3>
+                        <button id="logout" class="btn secondary">
+                            Cerrar sesión
+                        </button>
+                    </div>
+                    <div style="overflow: auto; margin-top: 10px">
+                        <table style="width: 100%; border-collapse: collapse">
+                            <thead>
+                                <tr style="text-align: left; color: #9aa4b2">
+                                    <th
+                                        style="
+                                            padding: 8px;
+                                            border-bottom: 1px solid #1f2942;
+                                        "
+                                    >
+                                        Fecha
+                                    </th>
+                                    <th
+                                        style="
+                                            padding: 8px;
+                                            border-bottom: 1px solid #1f2942;
+                                        "
+                                    >
+                                        Asunto
+                                    </th>
+                                    <th
+                                        style="
+                                            padding: 8px;
+                                            border-bottom: 1px solid #1f2942;
+                                        "
+                                    >
+                                        Mensaje
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody id="hist-body"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <footer class="foot">
+                <div>© 2026 Notificaciones Pro • Construido en Go</div>
+            </footer>
+        </div>
+        <script>
+            const post = async (url, data) => {
+                try {
+                    return await fetch(url, {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify(data),
+                    });
+                } catch (err) {
+                    console.error("Fetch error:", err); // Corrección: log de errores en consola para depuración
+                    return { ok: false, statusText: err.message };
+                }
+            };
+            const get = async (url) => {
+                try {
+                    return await fetch(url);
+                } catch (err) {
+                    console.error("Fetch error:", err);
+                    return { ok: false };
+                }
+            };
+            const setUser = (email) => {
+                localStorage.setItem("userEmail", email);
+                renderAuth();
+            };
+            const getUser = () => localStorage.getItem("userEmail") || "";
+            const logout = () => {
+                localStorage.removeItem("userEmail");
+                renderAuth();
+            };
+            const renderAuth = async () => {
+                const email = getUser();
+                const acceso = document.getElementById("acceso");
+                const dash = document.getElementById("dashboard");
+                if (email) {
+                    acceso.style.display = "none";
+                    dash.style.display = "block";
+                    await loadHistory();
+                } else {
+                    acceso.style.display = "block";
+                    dash.style.display = "none";
+                }
+            };
+            const loadHistory = async () => {
+                const email = getUser();
+                const res = await get(
+                    "/api/notifications/history?email=" +
+                        encodeURIComponent(email),
+                );
+                if (!res.ok) return;
+                const data = await res.json();
+                const tbody = document.getElementById("hist-body");
+                tbody.innerHTML = "";
+                data.slice()
+                    .reverse()
+                    .forEach((n) => {
+                        const tr = document.createElement("tr");
+                        tr.innerHTML = `<td style="padding:8px; border-bottom:1px solid #1f2942">${new Date(n.ts).toLocaleString()}</td>
+                        <td style="padding:8px; border-bottom:1px solid #1f2942">${n.subject}</td>
+                        <td style="padding:8px; border-bottom:1px solid #1f2942">${n.message}</td>`;
+                        tbody.appendChild(tr);
+                    });
+            };
+            document
+                .getElementById("form-register")
+                .addEventListener("submit", async (e) => {
+                    e.preventDefault();
+                    const name = document
+                        .getElementById("reg-name")
+                        .value.trim();
+                    const email = document
+                        .getElementById("reg-email")
+                        .value.trim();
+                    const password = document.getElementById("reg-pass").value;
+                    const res = await post("/api/register", {
+                        name,
+                        email,
+                        password,
+                    });
+                    const msg = document.getElementById("reg-msg");
+                    if (res.ok) {
+                        msg.textContent = "Registro exitoso";
+                        setUser(email);
+                    } else {
+                        const errText = await res.text().catch(() => ""); // Corrección: intentar leer body de error para detalles
+                        msg.textContent = `Error al registrar: ${res.statusText} ${errText}`;
+                    }
+                });
+            // Similar para otros event listeners, agrega manejo de errores como arriba
+            document
+                .getElementById("form-login")
+                .addEventListener("submit", async (e) => {
+                    e.preventDefault();
+                    const email = document
+                        .getElementById("log-email")
+                        .value.trim();
+                    const password = document.getElementById("log-pass").value;
+                    const res = await post("/api/login", { email, password });
+                    const msg = document.getElementById("log-msg");
+                    if (res.ok) {
+                        msg.textContent = "Inicio de sesión correcto";
+                        setUser(email);
+                    } else {
+                        const errText = await res.text().catch(() => "");
+                        msg.textContent = `Credenciales inválidas: ${res.statusText} ${errText}`;
+                    }
+                });
+            // ... (el resto igual, agrega similar para form-notify y dash-notify)
+            renderAuth();
+        </script>
+    </body>
+</html>

@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro - Notificaciones Pro</title>
+    <style>
+        :root {
+            --bg: #0b0f1a;
+            --fg: #e6e8ef;
+            --muted: #9aa4b2;
+            --brand: #4f8cff;
+            --brand-dark: #2e6ae6;
+            --card: #141a29;
+            --error: #ff4757;
+            --success: #2ed573;
+            --warning: #ffa502;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #0b0f1a 0%, #101628 60%, #0b0f1a 100%);
+            color: var(--fg);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: rgba(20, 26, 41, 0.8);
+            backdrop-filter: blur(20px);
+            border: 1px solid #1f2942;
+            border-radius: 20px;
+            padding: 40px;
+            width: 100%;
+            max-width: 480px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .logo {
+            width: 60px;
+            height: 60px;
+            border-radius: 15px;
+            background: linear-gradient(135deg, var(--brand), #7aa8ff);
+            display: grid;
+            place-items: center;
+            color: #0b0f1a;
+            font-weight: 800;
+            font-size: 24px;
+            margin: 0 auto 15px;
+        }
+
+        .title {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: var(--muted);
+            font-size: 16px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--fg);
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #2a3650;
+            border-radius: 12px;
+            background: #0a0f19;
+            color: var(--fg);
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--brand);
+            box-shadow: 0 0 0 3px rgba(79, 140, 255, 0.1);
+        }
+
+        .form-input.error {
+            border-color: var(--error);
+        }
+
+        .form-input.success {
+            border-color: var(--success);
+        }
+
+        .btn {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 12px;
+            background: var(--brand);
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-bottom: 20px;
+        }
+
+        .btn:hover {
+            background: var(--brand-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(79, 140, 255, 0.3);
+        }
+
+        .btn:disabled {
+            background: var(--muted);
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .message {
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            font-weight: 500;
+            text-align: center;
+            display: none;
+        }
+
+        .message.error {
+            background: rgba(255, 71, 87, 0.1);
+            border: 1px solid var(--error);
+            color: var(--error);
+        }
+
+        .message.success {
+            background: rgba(46, 213, 115, 0.1);
+            border: 1px solid var(--success);
+            color: var(--success);
+        }
+
+        .message.warning {
+            background: rgba(255, 165, 2, 0.1);
+            border: 1px solid var(--warning);
+            color: var(--warning);
+        }
+
+        .links {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #2a3650;
+        }
+
+        .links a {
+            color: var(--brand);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .links a:hover {
+            text-decoration: underline;
+        }
+
+        .password-requirements {
+            font-size: 14px;
+            color: var(--muted);
+            margin-top: 5px;
+        }
+
+        .requirements-list {
+            list-style: none;
+            margin-top: 10px;
+        }
+
+        .requirements-list li {
+            padding: 2px 0;
+            font-size: 13px;
+        }
+
+        .requirements-list li.valid {
+            color: var(--success);
+        }
+
+        .requirements-list li.invalid {
+            color: var(--error);
+        }
+
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s linear infinite;
+            margin-right: 10px;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 30px 20px;
+                margin: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo">N</div>
+            <h1 class="title">Crear Cuenta</h1>
+            <p class="subtitle">Únete a Notificaciones Pro</p>
+        </div>
+
+        <div id="message" class="message"></div>
+
+        <form id="registerForm">
+            <div class="form-group">
+                <label for="name" class="form-label">Nombre completo</label>
+                <input type="text" id="name" name="name" class="form-input" placeholder="Ej: Juan Pérez" required>
+            </div>
+
+            <div class="form-group">
+                <label for="email" class="form-label">Correo electrónico</label>
+                <input type="email" id="email" name="email" class="form-input" placeholder="tu@email.com" required>
+            </div>
+
+            <div class="form-group">
+                <label for="password" class="form-label">Contraseña</label>
+                <input type="password" id="password" name="password" class="form-input" placeholder="Mínimo 8 caracteres" required>
+                <div class="password-requirements">
+                    <ul class="requirements-list" id="requirements">
+                        <li id="req-length">• Al menos 8 caracteres</li>
+                        <li id="req-upper">• Una letra mayúscula</li>
+                        <li id="req-lower">• Una letra minúscula</li>
+                        <li id="req-number">• Un número</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="confirmPassword" class="form-label">Confirmar contraseña</label>
+                <input type="password" id="confirmPassword" name="confirmPassword" class="form-input" placeholder="Repite tu contraseña" required>
+            </div>
+
+            <button type="submit" class="btn" id="submitBtn">
+                Crear cuenta
+            </button>
+        </form>
+
+        <div class="links">
+            <p>¿Ya tienes cuenta? <a href="login.html">Iniciar sesión</a></p>
+            <p><a href="index.html">← Volver al inicio</a></p>
+        </div>
+    </div>
+
+    <script>
+        const form = document.getElementById('registerForm');
+        const submitBtn = document.getElementById('submitBtn');
+        const message = document.getElementById('message');
+        const passwordInput = document.getElementById('password');
+        const confirmPasswordInput = document.getElementById('confirmPassword');
+
+        // Validación de contraseña en tiempo real
+        passwordInput.addEventListener('input', function() {
+            const password = this.value;
+            validatePassword(password);
+        });
+
+        confirmPasswordInput.addEventListener('input', function() {
+            const password = passwordInput.value;
+            const confirmPassword = this.value;
+
+            if (confirmPassword && password !== confirmPassword) {
+                this.classList.add('error');
+                this.classList.remove('success');
+            } else if (confirmPassword) {
+                this.classList.remove('error');
+                this.classList.add('success');
+            }
+        });
+
+        function validatePassword(password) {
+            const requirements = {
+                length: password.length >= 8,
+                upper: /[A-Z]/.test(password),
+                lower: /[a-z]/.test(password),
+                number: /\d/.test(password)
+            };
+
+            // Actualizar indicadores visuales
+            Object.keys(requirements).forEach(req => {
+                const element = document.getElementById(`req-${req}`);
+                if (requirements[req]) {
+                    element.classList.add('valid');
+                    element.classList.remove('invalid');
+                } else {
+                    element.classList.add('invalid');
+                    element.classList.remove('valid');
+                }
+            });
+
+            // Validar campo de contraseña
+            const allValid = Object.values(requirements).every(valid => valid);
+            if (password && allValid) {
+                passwordInput.classList.add('success');
+                passwordInput.classList.remove('error');
+            } else if (password) {
+                passwordInput.classList.add('error');
+                passwordInput.classList.remove('success');
+            }
+
+            return allValid;
+        }
+
+        function showMessage(text, type = 'error') {
+            message.textContent = text;
+            message.className = `message ${type}`;
+            message.style.display = 'block';
+
+            setTimeout(() => {
+                message.style.display = 'none';
+            }, 5000);
+        }
+
+        function setLoading(loading) {
+            if (loading) {
+                submitBtn.innerHTML = '<span class="loading"></span>Creando cuenta...';
+                submitBtn.disabled = true;
+            } else {
+                submitBtn.innerHTML = 'Crear cuenta';
+                submitBtn.disabled = false;
+            }
+        }
+
+        form.addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            const formData = new FormData(form);
+            const data = {
+                name: formData.get('name').trim(),
+                email: formData.get('email').trim().toLowerCase(),
+                password: formData.get('password')
+            };
+
+            // Validaciones del frontend
+            if (!data.name || data.name.length < 2) {
+                showMessage('El nombre debe tener al menos 2 caracteres');
+                return;
+            }
+
+            if (!data.email || !data.email.includes('@')) {
+                showMessage('Ingresa un email válido');
+                return;
+            }
+
+            if (!validatePassword(data.password)) {
+                showMessage('La contraseña no cumple con los requisitos');
+                return;
+            }
+
+            if (data.password !== confirmPasswordInput.value) {
+                showMessage('Las contraseñas no coinciden');
+                return;
+            }
+
+            setLoading(true);
+
+            try {
+                const response = await fetch('/api/register', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(data)
+                });
+
+                const result = await response.text();
+
+                if (response.ok) {
+                    showMessage('¡Cuenta creada exitosamente! Redirigiendo...', 'success');
+                    form.reset();
+
+                    // Guardar email y redirigir
+                    localStorage.setItem('userEmail', data.email);
+
+                    setTimeout(() => {
+                        window.location.href = 'dashboard.html';
+                    }, 2000);
+                } else {
+                    let errorMessage = 'Error al crear la cuenta';
+
+                    if (result.includes('Email already registered') || result.includes('duplicate')) {
+                        errorMessage = 'Este email ya está registrado';
+                    } else if (result.includes('password')) {
+                        errorMessage = 'La contraseña no es válida';
+                    } else if (result.includes('email')) {
+                        errorMessage = 'El email no es válido';
+                    }
+
+                    showMessage(errorMessage);
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                showMessage('Error de conexión. Verifica tu internet.');
+            } finally {
+                setLoading(false);
+            }
+        });
+    </script>
+</body>
+</html>

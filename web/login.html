@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar Sesión - Notificaciones Pro</title>
+    <style>
+        :root {
+            --bg: #0b0f1a;
+            --fg: #e6e8ef;
+            --muted: #9aa4b2;
+            --brand: #4f8cff;
+            --brand-dark: #2e6ae6;
+            --card: #141a29;
+            --error: #ff4757;
+            --success: #2ed573;
+            --warning: #ffa502;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #0b0f1a 0%, #101628 60%, #0b0f1a 100%);
+            color: var(--fg);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: rgba(20, 26, 41, 0.8);
+            backdrop-filter: blur(20px);
+            border: 1px solid #1f2942;
+            border-radius: 20px;
+            padding: 40px;
+            width: 100%;
+            max-width: 420px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .logo {
+            width: 60px;
+            height: 60px;
+            border-radius: 15px;
+            background: linear-gradient(135deg, var(--brand), #7aa8ff);
+            display: grid;
+            place-items: center;
+            color: #0b0f1a;
+            font-weight: 800;
+            font-size: 24px;
+            margin: 0 auto 15px;
+        }
+
+        .title {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: var(--muted);
+            font-size: 16px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--fg);
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #2a3650;
+            border-radius: 12px;
+            background: #0a0f19;
+            color: var(--fg);
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--brand);
+            box-shadow: 0 0 0 3px rgba(79, 140, 255, 0.1);
+        }
+
+        .form-input.error {
+            border-color: var(--error);
+        }
+
+        .form-input.success {
+            border-color: var(--success);
+        }
+
+        .password-container {
+            position: relative;
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: var(--muted);
+            cursor: pointer;
+            font-size: 14px;
+            padding: 0;
+        }
+
+        .password-toggle:hover {
+            color: var(--brand);
+        }
+
+        .form-options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            font-size: 14px;
+        }
+
+        .checkbox-container {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .checkbox {
+            width: 16px;
+            height: 16px;
+            accent-color: var(--brand);
+        }
+
+        .forgot-password {
+            color: var(--brand);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .forgot-password:hover {
+            text-decoration: underline;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 12px;
+            background: var(--brand);
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-bottom: 20px;
+        }
+
+        .btn:hover {
+            background: var(--brand-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(79, 140, 255, 0.3);
+        }
+
+        .btn:disabled {
+            background: var(--muted);
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .message {
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            font-weight: 500;
+            text-align: center;
+            display: none;
+        }
+
+        .message.error {
+            background: rgba(255, 71, 87, 0.1);
+            border: 1px solid var(--error);
+            color: var(--error);
+        }
+
+        .message.success {
+            background: rgba(46, 213, 115, 0.1);
+            border: 1px solid var(--success);
+            color: var(--success);
+        }
+
+        .message.warning {
+            background: rgba(255, 165, 2, 0.1);
+            border: 1px solid var(--warning);
+            color: var(--warning);
+        }
+
+        .links {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #2a3650;
+        }
+
+        .links a {
+            color: var(--brand);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .links a:hover {
+            text-decoration: underline;
+        }
+
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s linear infinite;
+            margin-right: 10px;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .demo-credentials {
+            background: rgba(255, 165, 2, 0.1);
+            border: 1px solid var(--warning);
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        .demo-credentials h4 {
+            color: var(--warning);
+            margin-bottom: 8px;
+        }
+
+        .demo-credentials p {
+            color: var(--muted);
+            margin: 4px 0;
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 30px 20px;
+                margin: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo">N</div>
+            <h1 class="title">Bienvenido</h1>
+            <p class="subtitle">Inicia sesión en tu cuenta</p>
+        </div>
+
+        <div id="message" class="message"></div>
+
+        <div class="demo-credentials" id="demoInfo" style="display: none;">
+            <h4>🔧 Modo Demo Detectado</h4>
+            <p>La aplicación está funcionando sin base de datos.</p>
+            <p>El login simulará el acceso sin verificar credenciales.</p>
+        </div>
+
+        <form id="loginForm">
+            <div class="form-group">
+                <label for="email" class="form-label">Correo electrónico</label>
+                <input type="email" id="email" name="email" class="form-input" placeholder="tu@email.com" required>
+            </div>
+
+            <div class="form-group">
+                <label for="password" class="form-label">Contraseña</label>
+                <div class="password-container">
+                    <input type="password" id="password" name="password" class="form-input" placeholder="Tu contraseña" required>
+                    <button type="button" class="password-toggle" onclick="togglePassword()">👁️</button>
+                </div>
+            </div>
+
+            <div class="form-options">
+                <div class="checkbox-container">
+                    <input type="checkbox" id="remember" class="checkbox">
+                    <label for="remember">Recordarme</label>
+                </div>
+                <a href="#" class="forgot-password">¿Olvidaste tu contraseña?</a>
+            </div>
+
+            <button type="submit" class="btn" id="submitBtn">
+                Iniciar sesión
+            </button>
+        </form>
+
+        <div class="links">
+            <p>¿No tienes cuenta? <a href="register.html">Registrarse</a></p>
+            <p><a href="index.html">← Volver al inicio</a></p>
+        </div>
+    </div>
+
+    <script>
+        const form = document.getElementById('loginForm');
+        const submitBtn = document.getElementById('submitBtn');
+        const message = document.getElementById('message');
+        const demoInfo = document.getElementById('demoInfo');
+
+        // Detectar si es modo demo
+        let isDemoMode = false;
+
+        // Verificar si hay usuarios de ejemplo en localStorage para modo demo
+        function checkDemoMode() {
+            fetch('/api/login', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email: 'demo@test.com', password: 'demo' })
+            })
+            .then(response => {
+                if (!response.ok && response.status === 503) {
+                    isDemoMode = true;
+                    demoInfo.style.display = 'block';
+                }
+            })
+            .catch(() => {
+                // Error de conexión, probablemente modo demo
+                isDemoMode = true;
+                demoInfo.style.display = 'block';
+            });
+        }
+
+        // Verificar al cargar la página
+        checkDemoMode();
+
+        function togglePassword() {
+            const passwordInput = document.getElementById('password');
+            const toggleBtn = document.querySelector('.password-toggle');
+
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                toggleBtn.textContent = '🙈';
+            } else {
+                passwordInput.type = 'password';
+                toggleBtn.textContent = '👁️';
+            }
+        }
+
+        function showMessage(text, type = 'error') {
+            message.textContent = text;
+            message.className = `message ${type}`;
+            message.style.display = 'block';
+
+            setTimeout(() => {
+                message.style.display = 'none';
+            }, 5000);
+        }
+
+        function setLoading(loading) {
+            if (loading) {
+                submitBtn.innerHTML = '<span class="loading"></span>Iniciando sesión...';
+                submitBtn.disabled = true;
+            } else {
+                submitBtn.innerHTML = 'Iniciar sesión';
+                submitBtn.disabled = false;
+            }
+        }
+
+        // Pre-llenar campos si hay datos guardados
+        window.addEventListener('load', function() {
+            const savedEmail = localStorage.getItem('rememberedEmail');
+            if (savedEmail) {
+                document.getElementById('email').value = savedEmail;
+                document.getElementById('remember').checked = true;
+            }
+        });
+
+        form.addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            const formData = new FormData(form);
+            const data = {
+                email: formData.get('email').trim().toLowerCase(),
+                password: formData.get('password')
+            };
+
+            // Validaciones básicas
+            if (!data.email || !data.email.includes('@')) {
+                showMessage('Ingresa un email válido');
+                return;
+            }
+
+            if (!data.password || data.password.length < 1) {
+                showMessage('Ingresa tu contraseña');
+                return;
+            }
+
+            setLoading(true);
+
+            try {
+                const response = await fetch('/api/login', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(data)
+                });
+
+                if (response.ok || (isDemoMode && response.status === 503)) {
+                    showMessage('¡Inicio de sesión exitoso! Redirigiendo...', 'success');
+
+                    // Guardar email para sesión
+                    localStorage.setItem('userEmail', data.email);
+
+                    // Recordar email si está marcado
+                    if (document.getElementById('remember').checked) {
+                        localStorage.setItem('rememberedEmail', data.email);
+                    } else {
+                        localStorage.removeItem('rememberedEmail');
+                    }
+
+                    // Redirigir al dashboard
+                    setTimeout(() => {
+                        window.location.href = 'dashboard.html';
+                    }, 1500);
+                } else {
+                    const result = await response.text();
+                    let errorMessage = 'Credenciales incorrectas';
+
+                    if (result.includes('no encontrado') || result.includes('not found')) {
+                        errorMessage = 'Email no registrado';
+                    } else if (result.includes('contraseña') || result.includes('password')) {
+                        errorMessage = 'Contraseña incorrecta';
+                    } else if (result.includes('no disponible') || result.includes('unavailable')) {
+                        errorMessage = 'Servicio temporalmente no disponible';
+                    }
+
+                    showMessage(errorMessage);
+                }
+            } catch (error) {
+                console.error('Error:', error);
+
+                if (isDemoMode) {
+                    // En modo demo, simular login exitoso
+                    showMessage('Acceso en modo demo activado', 'warning');
+                    localStorage.setItem('userEmail', data.email);
+                    setTimeout(() => {
+                        window.location.href = 'dashboard.html';
+                    }, 2000);
+                } else {
+                    showMessage('Error de conexión. Verifica tu internet.');
+                }
+            } finally {
+                setLoading(false);
+            }
+        });
+
+        // Manejar "olvidé mi contraseña"
+        document.querySelector('.forgot-password').addEventListener('click', function(e) {
+            e.preventDefault();
+            showMessage('Funcionalidad de recuperación en desarrollo', 'warning');
+        });
+    </script>
+</body>
+</html>
